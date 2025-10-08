@@ -1,0 +1,22 @@
+# ================================
+# Exam Score Prediction Project
+# Author: Piyush Choudhury
+# Roll No: 16014223060
+# ================================
+
+# Core scientific stack
+numpy==1.26.4
+pandas==2.2.2
+scikit-learn==1.5.2
+imbalanced-learn==0.12.3
+
+# Visualization
+matplotlib==3.9.2
+seaborn==0.13.2
+
+# Jupyter & IPython (optional, for notebooks)
+jupyter==1.1.1
+ipython==8.27.0
+
+# Utilities
+joblib==1.4.2
