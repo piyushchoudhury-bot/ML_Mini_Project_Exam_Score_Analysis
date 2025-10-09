@@ -94,11 +94,7 @@
 - Methodology adaptable to other domains like fraud detection.
 """
 
-# Save as README.md
-with open("README.md", "w", encoding="utf-8") as f:
-    f.write(readme_text)
 
-print("README.md file created successfully!")
 
 
 
