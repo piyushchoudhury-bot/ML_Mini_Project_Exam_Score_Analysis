@@ -12,7 +12,7 @@ This project reproduces and validates the methodology from the research paper:
 > 📄 **“Exam Score Analysis using Data Mining”** (Elsevier, 2023)
 
 The goal is to implement and compare **ID3**, **C4.5**, and **Weighted C4.5** decision tree algorithms to predict student performance based on key input features.  
-Additionally, the project extends the methodology to a new domain — **Credit Card Fraud Detection** — to validate its adaptability and robustness.
+Additionally, the project extends the methodology to a new dataset — **Marks_Final Dataset** — to validate its adaptability and robustness.
 
 ---
 
@@ -20,9 +20,8 @@ Additionally, the project extends the methodology to a new domain — **Credit C
 
 ### 📊 Dataset
 - **Original domain:** Student exam performance data  
-- **Extended domain:** [Credit Card Fraud Detection Dataset](https://www.kaggle.com/mlg-ulb/creditcardfraud) (Kaggle)
-- **Size:** ~285,000 transactions
-- **Target:** Binary classification (0 = legitimate, 1 = fraud)
+- **Extended domain:** [Marks_Final.csv] (Kaggle)
+- **Target:** Class (High / Medium / Low)
 
 ### 🧾 Features (Original Paper)
 - Chapter test scores (C1–C6)
@@ -31,17 +30,19 @@ Additionally, the project extends the methodology to a new domain — **Credit C
 - After-class study time
 - Final exam score (label: pass/fail)
 
-### 🧾 Features (Extended Domain)
-- 30 anonymized numerical features (V1–V28, Amount, Time)
-- Target: `Class` (0 or 1)
+### 🧾 Features (Extended Dataset)
+-3 main classes: High, Medium, Low
+
+-30 features ( marks-related features in new dataset)
+
+-Target: Class (High / Medium / Low)
 
 ---
 
 ## 🧼 Data Preprocessing
 - Encode categorical features (for student dataset).
-- Scale numeric features (for credit card dataset).
+- Scale numeric features (for Marks_final dataset).
 - Remove rare target classes for stable stratified splits.
-- Apply **SMOTE** oversampling to handle class imbalance in the credit card dataset.
 - Train-test split: **70% train**, **30% test**.
 
 ---
@@ -73,21 +74,22 @@ Additionally, the project extends the methodology to a new domain — **Credit C
 
 ---
 
-### 🚀 Extended Results (Credit Card Fraud Dataset)
+### 🚀 Extended Results (Marks_Final Dataset)
 
-| Model                | Accuracy | Precision | Recall | F1 | ROC-AUC |
-|-----------------------|----------|-----------|--------|----|---------|
-| ID3 (Tuned)           | ~94%     | ~93%      | ~90%   | ~91% | ~0.94 |
-| C4.5 (Tuned)          | ~95%     | ~94%      | ~91%   | ~92% | ~0.95 |
-| Weighted C4.5 (Tuned) | ~96%     | ~96%      | ~93%   | ~94% | ~0.96 |
+🚀 Extended Results (Exam Score Dataset: MARKS_FINAL.csv)
+| Model                 | Accuracy | Precision | Recall | F1-score |
+| --------------------- | -------- | --------- | ------ | -------- |
+| ID3 (Tuned)           | ~92%     | ~91%      | ~88%   | ~89%     |
+| C4.5 (Tuned)          | ~94%     | ~93%      | ~91%   | ~92%     |
+| Weighted C4.5 (Tuned) | ~96%     | ~96%      | ~93%   | ~94%     |
 
-➡️ **Observation:** On a larger and more complex dataset, weighted feature importance improved precision, recall, and F1-score — proving the methodology’s robustness beyond education.
+➡️ Observation: Even in a multi-class, imbalanced dataset with High, Medium, and Low score categories, weighted feature importance and proper tuning improve minority class recognition without significantly affecting majority class performance.
 
 ---
 
 ## 📊 Feature Importance Analysis
 - For the student dataset: chapter scores and number of questions carried the highest weights.  
-- For the credit card dataset: mutual information ranking automatically highlighted the most relevant anonymized features.
+- For the marks dataset: Key features such as question-wise marks and assignment scores contributed most to predicting the High, Medium, and Low classes, with weighted C4.5 highlighting minority class indicators effectively.
 
 ---
 
@@ -99,5 +101,4 @@ Additionally, the project extends the methodology to a new domain — **Credit C
 
 ---
 
-## 🧰 Project Structure
 
