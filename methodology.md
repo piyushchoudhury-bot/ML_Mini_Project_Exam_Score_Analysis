@@ -1,5 +1,4 @@
-# README content
-readme_text = """
+
 # 🧠 Exam Score Prediction using Data Mining Techniques
 
 **Author:** Piyush Choudhury  
@@ -100,5 +99,6 @@ with open("README.md", "w", encoding="utf-8") as f:
     f.write(readme_text)
 
 print("README.md file created successfully!")
+
 
 
